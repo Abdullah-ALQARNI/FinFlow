@@ -1,0 +1,96 @@
+/* glassmorphism.css - Frosted Glass Effects */
+
+/* Base Glass Effect */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+}
+
+.glass-strong {
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+/* Animated Glass Background */
+.animated-glass-bg {
+    position: relative;
+    background: var(--bg-gradient);
+}
+
+.animated-glass-bg::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 40% 80%, rgba(236, 72, 153, 0.06) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Grain Texture Overlay */
+.grain-overlay::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 1;
+}
+
+[data-theme="dark"] .grain-overlay::after {
+    opacity: 0.05;
+}
+
+/* Glass Card Variants */
+.glass-card-primary {
+    background: linear-gradient(135deg,
+            rgba(6, 182, 212, 0.1) 0%,
+            rgba(6, 182, 212, 0.05) 100%);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+
+
+.glass-card-warning {
+    background: linear-gradient(135deg,
+            rgba(245, 158, 11, 0.1) 0%,
+            rgba(245, 158, 11, 0.05) 100%);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+
+
+/* Glassmorphism Sidebar */
+.sidebar.glass-card {
+    background: var(--glass-bg-strong);
+    border-right: 1px solid var(--border-color);
+}
+
+/* Glassmorphism Modal */
+.modal-content.glass {
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+}
+
+/* Frosted Header */
+.frosted-header {
+    position: sticky;
+    top: 0;
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border-bottom: 1px solid var(--border-color);
+    z-index: var(--z-sticky);
+}
+
+/* End of active glassmorphism styles */
